@@ -6,6 +6,7 @@ import PriceAnalysis from './components/PriceAnalysis'
 import PriceHistory from './components/PriceHistory'
 import Header from './components/Header'
 import Stats from './components/Stats'
+import { API_URL } from './config'
 
 function App() {
   const [currentRoute, setCurrentRoute] = useState(null)
@@ -16,7 +17,7 @@ function App() {
   const handleSearch = async (searchData) => {
     setLoading(true)
     try {
-      const response = await fetch('/api/routes/search', {
+      const response = await fetch(`${API_URL}/routes/search`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -30,7 +31,7 @@ function App() {
 
       // Buscar análise após busca
       setTimeout(async () => {
-        const analysisResponse = await fetch(`/api/routes/${data.route_id}/recommendation`)
+        const analysisResponse = await fetch(`${API_URL}/routes/${data.route_id}/recommendation`)
         const analysisData = await analysisResponse.json()
         setAnalysis(analysisData)
       }, 1000)

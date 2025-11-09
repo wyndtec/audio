@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import './Stats.css'
+import { API_URL } from '../config'
 
 function Stats() {
   const [stats, setStats] = useState(null)
@@ -7,7 +8,7 @@ function Stats() {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const response = await fetch('/api/stats/global')
+        const response = await fetch(`${API_URL}/stats/global`)
         const data = await response.json()
         setStats(data)
       } catch (error) {

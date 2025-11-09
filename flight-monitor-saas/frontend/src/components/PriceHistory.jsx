@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import './PriceHistory.css'
+import { API_URL } from '../config'
 
 function PriceHistory({ routeId }) {
   const [history, setHistory] = useState([])
@@ -8,7 +9,7 @@ function PriceHistory({ routeId }) {
   useEffect(() => {
     const fetchHistory = async () => {
       try {
-        const response = await fetch(`/api/routes/${routeId}/history?days=30`)
+        const response = await fetch(`${API_URL}/routes/${routeId}/history?days=30`)
         const data = await response.json()
         setHistory(data.history)
       } catch (error) {
