@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: flight-monitor-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - DATABASE_PATH=/app/database/flight_monitor.db
+    volumes:
+      - ./backend:/app
+      - ./database:/app/database
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+  frontend:
+    build: ./frontend
+    container_name: flight-monitor-frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    command: npm run dev
+    depends_on:
+      - backend
+
+  scheduler:
+    build: ./backend
+    container_name: flight-monitor-scheduler
+    environment:
+      - DATABASE_PATH=/app/database/flight_monitor.db
+    volumes:
+      - ./backend:/app
+      - ./database:/app/database
+    command: python scheduler.py
+    depends_on:
+      - backend
